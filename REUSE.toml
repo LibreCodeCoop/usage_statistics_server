@@ -17,6 +17,7 @@ path = [
     "package-lock.json",
     "phpstan.neon",
     "psalm.xml",
+    "renovate.json",
     "src/types/openapi/openapi-administration.ts",
     "src/types/openapi/openapi-full.ts",
     "src/types/openapi/openapi.ts",
