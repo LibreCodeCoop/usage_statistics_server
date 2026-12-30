@@ -28,7 +28,7 @@
         "mutation:test": "php vendor-bin/infection/vendor/infection/infection/bin/infection --configuration=infection.json5",
         "openapi": "generate-spec --verbose && npm run typescript:generate",
         "phpstan": "php vendor-bin/phpstan/vendor/phpstan/phpstan/phpstan analyse -c phpstan.neon",
-        "psalm": "psalm --no-cache --threads=$(nproc)",
+        "psalm": "psalm --no-cache",
         "test:unit": "phpunit -c tests/php/phpunit.xml --testsuite unit --no-coverage --colors=always --fail-on-warning --fail-on-risky --display-deprecations --display-phpunit-deprecations",
         "test:php": "phpunit -c tests/php/phpunit.xml --no-coverage --colors=always --fail-on-warning --fail-on-risky --display-deprecations --display-phpunit-deprecations",
         "post-install-cmd": [
