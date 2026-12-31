@@ -73,6 +73,31 @@ final class ReportSubmissionServiceTest extends TestCase {
         $this->submission->submit($this->payload());
     }
 
+    public function testDoesNotStoreReportThatBreaksTheRegisteredSchema(): void {
+        $this->schemas->store('integration_app', 1, [
+            'application' => 'integration_app',
+            'schemaVersion' => 1,
+            'metrics' => [[
+                'category' => 'usage',
+                'key' => 'requests_completed',
+                'type' => 'string',
+                'kind' => 'categorical',
+                'aggregation' => 'distribution',
+                'description' => 'Completed requests',
+                'required' => true,
+            ]],
+        ]);
+
+        try {
+            $this->submission->submit($this->payload());
+            self::fail('A report that breaks the schema must be rejected.');
+        } catch (InvalidReport $exception) {
+            self::assertSame('Report metric does not match the application schema.', $exception->getMessage());
+        }
+
+        self::assertSame(0, $this->countRows('usage_stats_reports'));
+    }
+
     /**
      * @return array{
      *     protocolVersion:int,
