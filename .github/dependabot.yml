@@ -23,6 +23,13 @@ updates:
     directory: /
     patterns: ["*"]
     multi-ecosystem-group: all-dependencies
+    ignore:
+      # @nextcloud/stylelint-config accepts only stylelint 17.
+      - dependency-name: "stylelint"
+        versions: [">=18"]
+      # typescript-eslint does not support TypeScript 7 yet.
+      - dependency-name: "typescript"
+        versions: [">=7"]
 
   - package-ecosystem: github-actions
     directory: /
